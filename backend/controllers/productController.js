@@ -27,6 +27,47 @@ const getProducts = async (req, res) => {
 };
 
 
+const searchProducts = async (req, res) => {
+    try {
+        const { q } = req.query;
+
+        if (!q || !q.trim()) {
+            return res.status(200).json({
+                products: []
+            });
+        }
+
+        const query = `
+            SELECT
+                product_sku,
+                product_name,
+                selling_price,
+                cost_price,
+                stock_quantity
+            FROM products
+            WHERE product_name ILIKE $1
+            ORDER BY product_name ASC
+            LIMIT 10;
+        `;
+
+        const result = await pool.query(query, [
+            `%${q.trim()}%`
+        ]);
+
+        res.status(200).json({
+            products: result.rows
+        });
+
+    } catch (error) {
+        console.error('Product search error:', error.message);
+
+        res.status(500).json({
+            message: 'Failed to search products'
+        });
+    }
+};
+
+
 
 
 
@@ -187,4 +228,10 @@ const deleteProduct = async (req, res) => {
 
 
 
-module.exports = { addProduct,getProducts,deleteProduct,updateProduct};
+module.exports = {
+    addProduct,
+    getProducts,
+    deleteProduct,
+    updateProduct,
+    searchProducts
+};

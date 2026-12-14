@@ -4,6 +4,7 @@ app.use(express.json());
 const pool = require('./config/db');
 const cors = require('cors');
 const productRoutes = require('./routes/productRoutes');
+const billingRoutes = require('./routes/billingRoutes');
 
 
 app.use(cors({
@@ -12,6 +13,7 @@ app.use(cors({
 
 app.use(express.json());
 app.use('/api/products', productRoutes);
+app.use('/api/billing', billingRoutes);
 
 app.get('/', (req, res) => {
     res.send('ShelfSmart API is running!');

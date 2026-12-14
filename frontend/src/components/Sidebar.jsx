@@ -25,6 +25,7 @@ function Sidebar({ activePage, setActivePage }) {
                     ▦ &nbsp; Dashboard
                 </button>
 
+
                 <button
                     onClick={() => setActivePage('items')}
                     className={`w-full text-left px-4 py-3 rounded-lg
@@ -34,6 +35,38 @@ function Sidebar({ activePage, setActivePage }) {
                 >
                     ▣ &nbsp; Items & Stock
                 </button>
+
+
+                <button
+    onClick={() => setActivePage('bill')}
+    className={`w-full text-left px-4 py-3 rounded-lg
+    ${activePage === 'bill'
+        ? 'bg-blue-600'
+        : 'hover:bg-slate-800'}`}
+>
+    🧾 &nbsp; Billing
+</button>
+
+
+<button
+    onClick={() => setActivePage('pastBills')}
+    className={`w-full text-left px-4 py-3 rounded-lg
+    ${activePage === 'pastBills'
+        ? 'bg-blue-600'
+        : 'hover:bg-slate-800'}`}
+>
+    📜 &nbsp; Past Bills
+</button>
+
+<button
+    onClick={() => setActivePage('purchases')}
+    className={`w-full text-left px-4 py-3 rounded-lg
+    ${activePage === 'purchases'
+        ? 'bg-blue-600'
+        : 'hover:bg-slate-800'}`}
+>
+    📦 &nbsp; Purchases
+</button>
 
             </nav>
 
