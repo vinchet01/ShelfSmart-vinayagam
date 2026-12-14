@@ -16,6 +16,7 @@ if (!['CASH', 'UPI', 'CARD'].includes(payment_type)) {
     });
 }
 
+
     if (!Array.isArray(items) || items.length === 0) {
         return res.status(400).json({
             message: 'Bill must contain at least one product'
@@ -91,10 +92,11 @@ const itemTotal = unitPrice * quantity;
             totalAmount += itemTotal;
 
             billItems.push({
-                product_sku: sku,
-                quantity,
-                unit_price: unitPrice
-            });
+    product_sku: sku,
+    quantity,
+    unit_price: unitPrice,
+    unit_cost_price: Number(product.cost_price)
+});
         }
 
         // Create the bill.
@@ -112,16 +114,18 @@ const itemTotal = unitPrice * quantity;
         // Save bill items and update stock.
         for (const item of billItems) {
             await client.query(
-                `INSERT INTO bill_items
-                    (bill_number, product_sku, quantity, unit_price)
-                 VALUES ($1, $2, $3, $4)`,
-                [
-                    bill.bill_number,
-                    item.product_sku,
-                    item.quantity,
-                    item.unit_price
-                ]
-            );
+    `INSERT INTO bill_items
+        (bill_number, product_sku, quantity,
+         unit_price, unit_cost_price)
+     VALUES ($1, $2, $3, $4, $5)`,
+    [
+        bill.bill_number,
+        item.product_sku,
+        item.quantity,
+        item.unit_price,
+        item.unit_cost_price
+    ]
+);
 
             const stockChange = bill_type === 'SALE'
     ? -item.quantity
