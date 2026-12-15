@@ -1,6 +1,20 @@
+const path = require('path');
+const dotenv = require('dotenv');
 
-// Load test database configuration before importing app/db
-require('dotenv').config({ path: '.env.test' });
+const envPath = path.resolve(__dirname, '../.env.test');
+
+const result = dotenv.config({
+    path: envPath,
+    override: true
+});
+
+if (result.error) {
+    throw new Error('Test environment file not found!');
+}
+
+if (process.env.DB_NAME !== 'shelfsmart_test') {
+    throw new Error('Tests can only run on shelfsmart_test database!');
+}
 
 const request = require('supertest');
 const app = require('../app');

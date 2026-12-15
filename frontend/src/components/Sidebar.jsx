@@ -69,7 +69,9 @@ function Sidebar({ activePage, setActivePage }) {
 </button>
 
             </nav>
-
+<div className="absolute bottom-20">
+    Made by Vinayagam Chetiyar
+</div>
             <div className="absolute bottom-5 text-xs text-teal-200/60">
                 ShelfSmart v1.0
             </div>

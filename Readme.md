@@ -63,14 +63,28 @@ Make sure you have installed:
 
 ### Installation & Running
 
-**1. Install frontend dependencies**
+
+**1. create a .env file inside backend folder and fill this:**
+
+```bash
+DB_USER=postgres
+DB_HOST=localhost
+DB_NAME=ShelfSmart
+DB_PASSWORD=your_password
+DB_PORT=5432
+```
+
+create a db in pg admin named ShelfSmart and run the script given in the backend folder.
+
+
+**2. Install frontend dependencies**
 
 ```bash
 cd frontend
 npm install
 ```
 
-**2. Install backend dependencies**
+**3. Install backend dependencies**
 
 ```bash
 cd ..
@@ -78,13 +92,13 @@ cd backend
 npm install
 ```
 
-**3. Start the backend server**
+**4. Start the backend server**
 
 ```bash
 npm run dev
 ```
 
-**4. Open a new terminal and start the frontend**
+**5. Open a new terminal and start the frontend**
 
 ```bash
 cd ..
@@ -94,12 +108,55 @@ npm run dev
 
 The frontend and backend development servers will now be running.
 
+got to localhost 3000
+
+
+## Automated Testing
+
+ShelfSmart uses **Jest** and **Supertest** to perform backend integration testing with PostgreSQL.
+
+### Running Tests
+
+Steps:
+1)create a database shelfsmart_test
+2)make a .env.test file inside backend folder and fill this
+DB_USER=postgres
+DB_HOST=localhost
+DB_NAME=shelfsmart_test
+DB_PASSWORD=your_password
+DB_PORT=5432
+3)run the script given in the backend folder to create tables
+4)run this inside backend folder:
+
+```bash
+npm test
+```
+
+### Test Cases
+
+
+The following automated tests are implemented:
+
+1. **Successful Bill Creation** – Verifies that a bill is saved successfully and product stock is reduced accordingly.
+2. **Insufficient Stock Validation** – Verifies that the entire bill is rejected when any product has insufficient stock, without making any database changes.
+3. **Multiple Product Billing** – Verifies that bills containing multiple products are saved correctly and the stock quantities of all products are updated.
+
+All three automated tests pass successfully.
+
+
 ### Database Configuration
 
 Make sure PostgreSQL is running and the required database and tables have been created.
 
 Configure your database connection details in the backend environment file (`.env`) before starting the application.
 
+
+
 ## Project Goal
 
 ShelfSmart is designed as a lightweight billing and inventory management solution for a single retail shop, helping simplify everyday shop operations.
+
+database tables:
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
