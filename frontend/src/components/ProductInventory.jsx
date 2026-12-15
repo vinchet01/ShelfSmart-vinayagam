@@ -117,8 +117,8 @@ const handleDelete = async () => {
 
         <button
             onClick={() => setShowAddProduct(true)}
-            className="bg-blue-600 text-white px-5 py-2.5
-            rounded-lg hover:bg-blue-700 flex items-center gap-2"
+            className="rounded-lg bg-[#123B3A] px-4 py-2 text-white
+           hover:bg-[#1D5552] transition-colors"
         >
             <span className="text-xl">+</span>
             Add Product

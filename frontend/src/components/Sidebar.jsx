@@ -2,14 +2,14 @@
 function Sidebar({ activePage, setActivePage }) {
 
     return (
-        <aside className="w-64 bg-slate-900 text-white
+        <aside className="w-64 bg-[#123B3A] text-white
             min-h-screen p-5 shrink-0">
 
             <h1 className="text-2xl font-bold mb-10">
                 ShelfSmart
             </h1>
 
-            <p className="text-xs text-slate-400 mb-4">
+            <p className="text-xs text-teal-200/70 mb-4">
                 MAIN MENU
             </p>
 
@@ -19,8 +19,8 @@ function Sidebar({ activePage, setActivePage }) {
                     onClick={() => setActivePage('dashboard')}
                     className={`w-full text-left px-4 py-3 rounded-lg
                     ${activePage === 'dashboard'
-                        ? 'bg-blue-600'
-                        : 'hover:bg-slate-800'}`}
+                        ? 'bg-teal-600 shadow-sm'
+                        : 'hover:bg-[#1D5552]'}`}
                 >
                     ▦ &nbsp; Dashboard
                 </button>
@@ -30,8 +30,8 @@ function Sidebar({ activePage, setActivePage }) {
                     onClick={() => setActivePage('items')}
                     className={`w-full text-left px-4 py-3 rounded-lg
                     ${activePage === 'items'
-                        ? 'bg-blue-600'
-                        : 'hover:bg-slate-800'}`}
+                        ? 'bg-teal-600 shadow-sm'
+                        : 'hover:bg-[#1D5552]'}`}
                 >
                     ▣ &nbsp; Items & Stock
                 </button>
@@ -41,8 +41,8 @@ function Sidebar({ activePage, setActivePage }) {
     onClick={() => setActivePage('bill')}
     className={`w-full text-left px-4 py-3 rounded-lg
     ${activePage === 'bill'
-        ? 'bg-blue-600'
-        : 'hover:bg-slate-800'}`}
+        ? 'bg-teal-600 shadow-sm'
+        : 'hover:bg-[#1D5552]'}`}
 >
     🧾 &nbsp; Billing
 </button>
@@ -52,8 +52,8 @@ function Sidebar({ activePage, setActivePage }) {
     onClick={() => setActivePage('pastBills')}
     className={`w-full text-left px-4 py-3 rounded-lg
     ${activePage === 'pastBills'
-        ? 'bg-blue-600'
-        : 'hover:bg-slate-800'}`}
+        ? 'bg-teal-600 shadow-sm'
+        : 'hover:bg-[#1D5552]'}`}
 >
     📜 &nbsp; Past Bills
 </button>
@@ -62,15 +62,15 @@ function Sidebar({ activePage, setActivePage }) {
     onClick={() => setActivePage('purchases')}
     className={`w-full text-left px-4 py-3 rounded-lg
     ${activePage === 'purchases'
-        ? 'bg-blue-600'
-        : 'hover:bg-slate-800'}`}
+        ? 'bg-teal-600 shadow-sm'
+        : 'hover:bg-[#1D5552]'}`}
 >
     📦 &nbsp; Purchases
 </button>
 
             </nav>
 
-            <div className="absolute bottom-5 text-xs text-slate-500">
+            <div className="absolute bottom-5 text-xs text-teal-200/60">
                 ShelfSmart v1.0
             </div>
 

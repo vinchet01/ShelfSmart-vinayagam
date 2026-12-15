@@ -4,3 +4,23 @@
     --font-sans: "Roboto",sans-serif;
     --grid-template-columns-70\/30: 70% 28%;
 }
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans-Italic-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 200 800;
+  font-style: italic;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}

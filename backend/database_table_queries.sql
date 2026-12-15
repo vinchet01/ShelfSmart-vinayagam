@@ -107,5 +107,16 @@ REFERENCES customer_khata(customer_id);
 
 select * from bills
 
+ALTER TABLE bill_items
+ADD COLUMN unit_cost_price NUMERIC(10,2);
+
+
+UPDATE bill_items bi
+SET unit_cost_price = p.cost_price
+FROM products p
+WHERE bi.product_sku = p.product_sku;
+
+ALTER TABLE bill_items
+ALTER COLUMN unit_cost_price SET NOT NULL;
 
 
