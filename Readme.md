@@ -23,15 +23,15 @@ ShelfSmart helps shop owners manage products, track stock, handle billing, recor
 
 
 
-## Steps of Building this
+### Steps of Building this
 
--1)PostgreSQL database tables defining 
--2)setup express server backend
--3)setup react frontend
--4)Make React components of sidebar,billing,dashboard,inventory product management.
--5)Setup routing to each page 
--6)write controllers function and queries for accessing,updating, database tables
--7)styling fonts,layouting
+1. Create PostgreSQL database tables.
+2. Set up the Express server backend.
+3. Set up the React frontend.
+4. Create React components for Sidebar, Billing, Dashboard, Inventory and Product Management.
+5. Set up routing for each page.
+6. Write controller functions and SQL queries for accessing and updating database tables.
+7. Style fonts and layouts.
 
 
 
